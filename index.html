@@ -74,7 +74,7 @@ body[data-look="4"] .look-tint{opacity:1;background:linear-gradient(180deg,rgba(
 <script>
 (function () {
   var NAMES = ['لوحة مرسومة', 'غروب ذهبي', 'ضحى صافي', 'غبار الصحراء', 'ملصق'];
-  var cur = 4;
+  var cur = 0;
   try { var v = parseInt(localStorage.getItem('hisn-look') || '0', 10); if (v >= 0 && v < NAMES.length) cur = v; } catch (e) { }
   var tint = null, stage = null, btn = null, tag = null, tries = 0;
   function paint() {
