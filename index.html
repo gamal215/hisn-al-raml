@@ -42,7 +42,7 @@ body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Geeza Pro", system
     document.body.appendChild(s);
   }
   if (typeof DecompressionStream === 'undefined') { fail('هذا المتصفح لا يدعم فك الضغط داخل الصفحة'); return; }
-  fetch('game.bin?v=5', { cache: 'force-cache' })
+  fetch('game.bin?v=6', { cache: 'force-cache' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
     .then(function (buf) {
       var stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -57,7 +57,7 @@ body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Geeza Pro", system
 /* ===== v2: لوحات ألوان مرسومة (Brushland-style warm grade) ===== */
 .hisn-stage .look-tint{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s}
 .hisn-stage .look-vig{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 38%,rgba(0,0,0,0) 42%,rgba(40,20,4,.34) 100%);opacity:.9}
-body[data-look="0"] .hisn-canvas{filter:saturate(1.14) contrast(1.07) sepia(.1) brightness(1.05)}
+body[data-look="0"] .hisn-canvas{filter:saturate(1.08) contrast(1.1) sepia(.04) brightness(1.02)}
 body[data-look="0"] .look-tint{opacity:1;background:radial-gradient(ellipse at 50% 14%,rgba(255,224,168,.26),rgba(255,170,98,.12) 48%,rgba(80,36,8,.24) 100%)}
 body[data-look="1"] .hisn-canvas{filter:saturate(1.28) contrast(1.1) sepia(.26) hue-rotate(-8deg) brightness(1.02)}
 body[data-look="1"] .look-tint{opacity:1;background:radial-gradient(ellipse at 50% 10%,rgba(255,192,112,.40),rgba(255,120,52,.18) 52%,rgba(60,20,4,.32) 100%)}
