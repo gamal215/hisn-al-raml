@@ -42,7 +42,7 @@ body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Geeza Pro", system
     document.body.appendChild(s);
   }
   if (typeof DecompressionStream === 'undefined') { fail('هذا المتصفح لا يدعم فك الضغط داخل الصفحة'); return; }
-  fetch('game.bin', { cache: 'force-cache' })
+  fetch('game.bin?v=5', { cache: 'force-cache' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
     .then(function (buf) {
       var stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
