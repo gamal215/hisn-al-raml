@@ -36,14 +36,14 @@ body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Geeza Pro", system
     radial-gradient(ellipse 74% 66% at 50% 46%, rgba(214,164,96,0) 38%, rgba(198,146,80,.30) 68%, rgba(150,98,44,.66) 100%),
     linear-gradient(180deg, rgba(206,158,94,.10), rgba(168,112,54,.04) 55%, rgba(120,74,32,.16));
   mix-blend-mode:normal}
-.hisn-storm:after{content:"";position:absolute;inset:-20%;opacity:.42;
+.hisn-storm:after{content:"";position:absolute;inset:-20%;opacity:.26;
   background-image:repeating-linear-gradient(78deg, rgba(255,224,178,.10) 0 2px, rgba(255,224,178,0) 2px 7px),
                    repeating-linear-gradient(101deg, rgba(120,76,34,.12) 0 3px, rgba(120,76,34,0) 3px 11px);
   background-size:220px 220px,300px 300px;
   animation:hisnwind 1.6s linear infinite}
 @keyframes hisnwind{from{background-position:0 0,0 0}to{background-position:220px 0,-300px 0}}
-.hisn-storm-label{position:absolute;left:0;right:0;bottom:96px;text-align:center;font:700 12px "Segoe UI",Tahoma,sans-serif;
-  color:#ffe6bd;text-shadow:0 2px 8px rgba(60,30,6,.9);letter-spacing:.4px}
+.hisn-storm-label{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:96px;text-align:center;font:700 12px "Segoe UI",Tahoma,sans-serif;
+  color:#ffe9c6;background:rgba(28,16,6,.42);border-radius:99px;padding:3px 12px;display:inline-block;text-shadow:0 2px 8px rgba(60,30,6,.9);letter-spacing:.4px}
 </style>
 </head>
 <body>
@@ -162,8 +162,8 @@ body[data-look="4"] .look-tint{opacity:1;background:linear-gradient(180deg,rgba(
       storm.style.opacity=String(Math.min(1,p*1.05));
       if(Math.abs(p-(storm._lp||-1))>0.02){
         storm._lp=p;
-        var r=Math.max(34,80-46*p);
-        storm.style.background='radial-gradient(ellipse '+r+'% '+(r*0.86)+'% at 50% 46%, rgba(214,164,96,0) 62%, rgba(198,146,80,.34) 82%, rgba(150,98,44,.78) 100%)';
+        var r=Math.max(56,96-40*p);
+        storm.style.background='radial-gradient(ellipse '+r+'% '+(r*0.86)+'% at 50% 46%, rgba(214,164,96,0) 74%, rgba(198,146,80,.20) 89%, rgba(150,98,44,.52) 100%)';
       }
       if(label){
         var w=window.__stormWave||0;
