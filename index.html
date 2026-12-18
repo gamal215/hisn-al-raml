@@ -28,6 +28,23 @@ body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Geeza Pro", system
 .hisn-stage:has(.hisn-start) .hisn-fire,.hisn-stage:has(.hisn-loading) .hisn-fire{visibility:hidden}.hisn-start-text{max-width:310px;font-size:15.5px;line-height:1.7;color:#e2cfb2;margin:0}.hisn-start-button{padding:16px 46px;min-height:58px;min-width:210px;border-radius:99px;border:0;background:#d8994f;color:#241a10;font-size:19px;font-weight:700;font-family:inherit;touch-action:manipulation}.hisn-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#8d7c66}.hisn-copy{margin-top:10px;font-size:12px;color:#8d7c66}@media(max-width:420px){.hisn-stage{width:100%;aspect-ratio:3 / 4;max-height:none}.hisn-banner{font-size:26px}.hisn-stage:not(.hisn-full){aspect-ratio:3 / 4}.hisn-stick{width:100px;height:100px}.hisn-knob{width:44px;height:44px}.hisn-fire{width:84px;height:84px}}.hisn-stats,#hisn-stats{display:none !important}.hisn-full{position:fixed;inset:0;z-index:50;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;aspect-ratio:auto}.hisn-banner{white-space:pre-line;line-height:1.35;font-size:30px}.hisn-banner{top:30%}.hisn-boss{position:absolute;top:74px;left:18px;right:18px;text-align:center}.hisn-boss-label{font-size:12px;color:#f2c9b8;margin-bottom:3px;text-shadow:0 1px 6px rgba(0,0,0,.8)}.hisn-boss-bar{height:9px;border-radius:99px;background:#140f0a8c;overflow:hidden}.hisn-boss-bar span{display:block;height:100%;background:linear-gradient(90deg,#8e1f1a,#e0553d);transition:width .15s linear}.hisn-rapid{position:absolute;top:74px;right:18px;padding:3px 10px;border-radius:99px;background:#ffd04ae6;color:#2a1c06;font-size:12px;font-weight:700}.hisn-offer{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:#0e0a07d1}.hisn-offer-title{font-size:20px;font-weight:700;color:#f6e7cd;margin-bottom:6px;text-align:center}.hisn-card{width:min(340px,100%);display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(216,153,79,.7);background:linear-gradient(180deg,#46301cf2,#2c1e12f2);color:#f6e7cd;font-family:inherit;text-align:right}.hisn-card:active{transform:scale(.98);background:#5a3d22}.hisn-card-t{font-size:18px;font-weight:700;color:#f0c47a}.hisn-card-d{font-size:13px;color:#d8c3a2}
 
 </style>
+
+<style>
+/* ===== العاصفة: رمل بيقفل الساحة ===== */
+.hisn-storm{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .8s ease;
+  background:
+    radial-gradient(ellipse 74% 66% at 50% 46%, rgba(214,164,96,0) 38%, rgba(198,146,80,.30) 68%, rgba(150,98,44,.66) 100%),
+    linear-gradient(180deg, rgba(206,158,94,.10), rgba(168,112,54,.04) 55%, rgba(120,74,32,.16));
+  mix-blend-mode:normal}
+.hisn-storm:after{content:"";position:absolute;inset:-20%;opacity:.42;
+  background-image:repeating-linear-gradient(78deg, rgba(255,224,178,.10) 0 2px, rgba(255,224,178,0) 2px 7px),
+                   repeating-linear-gradient(101deg, rgba(120,76,34,.12) 0 3px, rgba(120,76,34,0) 3px 11px);
+  background-size:220px 220px,300px 300px;
+  animation:hisnwind 1.6s linear infinite}
+@keyframes hisnwind{from{background-position:0 0,0 0}to{background-position:220px 0,-300px 0}}
+.hisn-storm-label{position:absolute;left:0;right:0;bottom:96px;text-align:center;font:700 12px "Segoe UI",Tahoma,sans-serif;
+  color:#ffe6bd;text-shadow:0 2px 8px rgba(60,30,6,.9);letter-spacing:.4px}
+</style>
 </head>
 <body>
 <div id="root"><p class="boot-note">جارٍ تحميل اللعبة…</p></div>
@@ -43,7 +60,7 @@ body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Geeza Pro", system
     document.body.appendChild(s);
   }
   if (typeof DecompressionStream === 'undefined') { fail('هذا المتصفح لا يدعم فك الضغط داخل الصفحة'); return; }
-  fetch('game.bin?v=7', { cache: 'force-cache' })
+  fetch('game.bin?v=8', { cache: 'force-cache' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
     .then(function (buf) {
       var stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -108,5 +125,60 @@ body[data-look="4"] .look-tint{opacity:1;background:linear-gradient(180deg,rgba(
 
 <!-- © notice -->
 <div id="copyright" style="position:fixed;inset-inline-start:8px;bottom:6px;z-index:70;font:11px/1.4 system-ui,-apple-system,sans-serif;color:#fff;background:rgba(0,0,0,.38);border-radius:6px;padding:2px 7px;pointer-events:none;letter-spacing:.2px">© جمال أيمن 2026</div>
+
+<script>
+/* ===== storm driver: يقرأ شدة العاصفة من اللعبة ويطبق الضباب والصوت ===== */
+(function(){
+  var storm=null, label=null, ctxA=null, gainA=null, srcA=null;
+  function ensure(){
+    var stage=document.querySelector('.hisn-stage');
+    if(!stage||storm) return;
+    storm=document.createElement('div');
+    storm.className='hisn-storm';
+    label=document.createElement('div');
+    label.className='hisn-storm-label';
+    storm.appendChild(label);
+    stage.appendChild(storm);
+  }
+  function audio(){
+    if(ctxA) return;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      ctxA=new AC();
+      var buf=ctxA.createBuffer(1,ctxA.sampleRate*2,ctxA.sampleRate), d=buf.getChannelData(0);
+      for(var i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*0.5;
+      srcA=ctxA.createBufferSource(); srcA.buffer=buf; srcA.loop=true;
+      var lp=ctxA.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=760; lp.Q.value=0.7;
+      gainA=ctxA.createGain(); gainA.gain.value=0;
+      srcA.connect(lp); lp.connect(gainA); gainA.connect(ctxA.destination);
+      srcA.start();
+    }catch(e){ ctxA=null; }
+  }
+  document.addEventListener('pointerdown',function(){ if(ctxA&&ctxA.state==='suspended') ctxA.resume(); },{passive:true});
+  function tick(){
+    ensure();
+    var p=(typeof window.__stormP==='number')?window.__stormP:0;
+    if(storm){
+      storm.style.opacity=String(Math.min(1,p*1.05));
+      if(Math.abs(p-(storm._lp||-1))>0.02){
+        storm._lp=p;
+        var r=Math.max(34,80-46*p);
+        storm.style.background='radial-gradient(ellipse '+r+'% '+(r*0.86)+'% at 50% 46%, rgba(214,164,96,0) 62%, rgba(198,146,80,.34) 82%, rgba(150,98,44,.78) 100%)';
+      }
+      if(label){
+        var w=window.__stormWave||0;
+        label.textContent = p>0.06 ? 'العاصفة بتقفل الساحة' : '';
+      }
+    }
+    if(gainA&&ctxA){
+      var target=Math.min(0.30,p*0.34);
+      gainA.gain.setTargetAtTime(target,ctxA.currentTime,0.4);
+    }
+    requestAnimationFrame(tick);
+  }
+  setTimeout(audio,1200);
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
